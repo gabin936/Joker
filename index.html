@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trouve le Vilain — Défenseurs de Gotham</title>
+  <!-- Chargement de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices comics / cinéma (Bebas Neue & Oswald) et texte moderne (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Bebas Neue', 'Oswald', 'sans-serif'],
+            subtitle: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            gotham: {
+              950: '#05060a',
+              900: '#0b0e17',
+              800: '#131826',
+            },
+            batsignal: {
+              300: '#fef08a',
+              400: '#facc15',
+              500: '#eab308',
+            },
+            jokerPurple: {
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#7e22ce',
+            },
+            toxicGreen: {
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Particules flottantes violet néon et vert toxique en CSS pur */
+    @keyframes gothamDrift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.35;
+      }
+      50% {
+        transform: translate3d(14px, -24px, 0) scale(1.22);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes gothamDriftAlt {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1.1);
+        opacity: 0.3;
+      }
+      50% {
+        transform: translate3d(-16px, -20px, 0) scale(0.9);
+        opacity: 0.78;
+      }
+    }
+
+    .gotham-particle {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      animation: gothamDrift 7s ease-in-out infinite;
+    }
+
+    .gotham-particle-alt {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      animation: gothamDriftAlt 8.5s ease-in-out infinite;
+    }
+
+    /* Respect strict des préférences d'accessibilité sur le mouvement */
+    @media (prefers-reduced-motion: reduce) {
+      .gotham-particle,
+      .gotham-particle-alt,
+      .animate-ping,
+      .animate-pulse {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gotham-950 text-slate-100 font-sans antialiased min-h-screen overflow-x-hidden relative selection:bg-batsignal-400 selection:text-gotham-950">
+
+  <!-- Arrière-plan nocturne de Gotham City et halos néon -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_at_top,_#171c2e_0%,_#090c14_55%,_#05060a_90%)]"></div>
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_bottom_left,_rgba(168,85,247,0.14)_0%,_transparent_55%)]"></div>
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_top_right,_rgba(34,197,94,0.1)_0%,_transparent_52%)]"></div>
+
+  <!-- Silhouette subtile des gratte-ciels de Gotham en bas d'écran -->
+  <div aria-hidden="true" class="fixed bottom-0 inset-x-0 h-28 pointer-events-none z-0 opacity-20 flex items-end justify-around px-2">
+    <div class="w-10 h-16 bg-slate-800 rounded-t-sm"></div>
+    <div class="w-14 h-24 bg-slate-800 rounded-t-sm"></div>
+    <div class="w-8 h-12 bg-slate-800 rounded-t-sm"></div>
+    <div class="w-16 h-28 bg-slate-800 rounded-t-sm"></div>
+    <div class="w-12 h-20 bg-slate-800 rounded-t-sm"></div>
+    <div class="w-14 h-24 bg-slate-800 rounded-t-sm"></div>
+    <div class="w-9 h-14 bg-slate-800 rounded-t-sm"></div>
+  </div>
+
+  <!-- Particules flottantes violet néon (#a855f7) et vert toxique (#22c55e) en CSS pur -->
+  <span aria-hidden="true" class="gotham-particle w-2 h-2 bg-[#a855f7] shadow-[0_0_12px_#a855f7] top-[14%] left-[12%]" style="animation-delay: -1s;"></span>
+  <span aria-hidden="true" class="gotham-particle-alt w-2.5 h-2.5 bg-[#22c55e] shadow-[0_0_12px_#22c55e] top-[24%] right-[14%]" style="animation-delay: -2.5s;"></span>
+  <span aria-hidden="true" class="gotham-particle w-1.5 h-1.5 bg-[#22c55e] shadow-[0_0_10px_#22c55e] top-[42%] left-[8%]" style="animation-delay: -4s;"></span>
+  <span aria-hidden="true" class="gotham-particle-alt w-2 h-2 bg-[#a855f7] shadow-[0_0_12px_#a855f7] top-[56%] right-[9%]" style="animation-delay: -3.2s;"></span>
+  <span aria-hidden="true" class="gotham-particle w-2.5 h-2.5 bg-[#a855f7] shadow-[0_0_14px_#a855f7] top-[72%] left-[16%]" style="animation-delay: -5.1s;"></span>
+  <span aria-hidden="true" class="gotham-particle-alt w-1.5 h-1.5 bg-[#22c55e] shadow-[0_0_10px_#22c55e] top-[82%] right-[18%]" style="animation-delay: -1.8s;"></span>
+  <span aria-hidden="true" class="gotham-particle w-2 h-2 bg-[#22c55e] shadow-[0_0_12px_#22c55e] top-[33%] left-[84%]" style="animation-delay: -6s;"></span>
+  <span aria-hidden="true" class="gotham-particle-alt w-2 h-2 bg-[#a855f7] shadow-[0_0_12px_#a855f7] top-[66%] left-[78%]" style="animation-delay: -4.4s;"></span>
+
+  <!-- Conteneur principal centré mobile-first -->
+  <div class="relative z-10 max-w-lg mx-auto px-4 py-6 sm:py-10 flex flex-col gap-5">
+
+    <!-- En-tête : Badge d'alerte Bat-Signal -->
+    <header class="rounded-2xl bg-gotham-900/90 backdrop-blur-md border border-batsignal-400/40 p-3.5 shadow-[0_0_25px_rgba(250,204,21,0.14)]">
+      <div class="flex items-center justify-between gap-2 text-xs font-subtitle font-bold tracking-wider uppercase">
+        <div class="flex items-center gap-2 text-batsignal-400">
+          <span class="relative flex h-2.5 w-2.5 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-batsignal-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-batsignal-400"></span>
+          </span>
+          <span>TRANSMISSION PRIORITAIRE // BAT-SIGNAL ACTIF</span>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-slate-800/90 flex items-center justify-between text-[11px] text-slate-400">
+        <span class="font-subtitle tracking-wider text-slate-300">GCPD • CANAL CRYPTÉ DU CHEVALIER NOIR</span>
+        <span class="text-toxicGreen-400 font-semibold">● ALERTE ARKHAM</span>
+      </div>
+    </header>
+
+    <!-- Corps principal -->
+    <main class="flex flex-col gap-5">
+      <!-- Carte Héro : Emblème central SVG du Joker dans viseur Bat-Signal & Briefing -->
+      <section class="rounded-3xl bg-gradient-to-b from-gotham-900/95 to-gotham-900/85 backdrop-blur-md border border-batsignal-400/40 p-6 text-center shadow-[0_14px_42px_rgba(0,0,0,0.85)] relative overflow-hidden">
+        <!-- Liseré lumineux jaune Bat-Signal, violet néon et vert toxique -->
+        <div aria-hidden="true" class="absolute top-0 inset-x-8 h-[2px] bg-gradient-to-r from-jokerPurple-500 via-batsignal-400 to-toxicGreen-500"></div>
+
+        <!-- Emblème central SVG sur mesure : Portrait stylisé du Joker dans un viseur Bat-Signal -->
+        <div class="mx-auto mb-4 w-36 h-36 rounded-3xl bg-gradient-to-b from-[#15192b] to-gotham-950 border border-batsignal-400/50 flex items-center justify-center shadow-[0_0_34px_rgba(250,204,21,0.22)] relative">
+          <svg viewBox="0 0 160 160" class="w-32 h-32" aria-label="Portrait stylisé du Joker encadré dans un viseur circulaire jaune Bat-Signal avec chauve-souris">
+            <defs>
+              <radialGradient id="batSignalGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#facc15" stop-opacity="0.28" />
+                <stop offset="65%" stop-color="#a855f7" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#05060a" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="jokerHairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4ade80" />
+                <stop offset="55%" stop-color="#22c55e" />
+                <stop offset="100%" stop-color="#15803d" />
+              </linearGradient>
+              <linearGradient id="jokerSuitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a855f7" />
+                <stop offset="100%" stop-color="#581c87" />
+              </linearGradient>
+            </defs>
+
+            <!-- Halo du projecteur Bat-Signal -->
+            <circle cx="80" cy="84" r="72" fill="url(#batSignalGlow)" />
+
+            <!-- Deux cartes à jouer Joker inclinées en arrière-plan -->
+            <!-- Carte gauche -->
+            <g transform="translate(22, 48) rotate(-22)">
+              <rect x="0" y="0" width="22" height="32" rx="3" fill="#f8fafc" stroke="#a855f7" stroke-width="1.5" />
+              <text x="4" y="9" font-size="7" font-weight="bold" fill="#7e22ce" font-family="sans-serif">J</text>
+              <polygon points="11,11 14,16 11,21 8,16" fill="#dc2626" />
+              <text x="14" y="29" font-size="7" font-weight="bold" fill="#7e22ce" font-family="sans-serif">J</text>
+            </g>
+            <!-- Carte droite -->
+            <g transform="translate(116, 41) rotate(22)">
+              <rect x="0" y="0" width="22" height="32" rx="3" fill="#f8fafc" stroke="#22c55e" stroke-width="1.5" />
+              <text x="4" y="9" font-size="7" font-weight="bold" fill="#15803d" font-family="sans-serif">J</text>
+              <polygon points="11,11 14,16 11,21 8,16" fill="#7e22ce" />
+              <text x="14" y="29" font-size="7" font-weight="bold" fill="#15803d" font-family="sans-serif">J</text>
+            </g>
+
+            <!-- Viseur circulaire jaune Bat-Signal -->
+            <circle cx="80" cy="86" r="56" fill="#090d16" stroke="#facc15" stroke-width="3" />
+            <circle cx="80" cy="86" r="50" fill="none" stroke="#facc15" stroke-width="1" stroke-dasharray="5 4" opacity="0.75" />
+
+            <!-- Réticules du viseur -->
+            <line x1="80" y1="24" x2="80" y2="35" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="80" y1="137" x2="80" y2="148" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="18" y1="86" x2="29" y2="86" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="131" y1="86" x2="142" y2="86" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Badge chauve-souris stylisée en haut du viseur -->
+            <rect x="56" y="13" width="48" height="19" rx="9.5" fill="#facc15" stroke="#05060a" stroke-width="1.5" />
+            <path
+              d="M62 23 C66 19, 71 20, 74 22 L76 18 L78 21 L80 17 L82 21 L84 18 L86 22 C89 20, 94 19, 98 23 C94 24, 91 26, 89 28 C86 25, 83 26, 80 29 C77 26, 74 25, 71 28 C69 26, 66 24, 62 23 Z"
+              fill="#05060a"
+            />
+
+            <!-- Col de costume violet du Joker & nœud papillon vert toxique -->
+            <path d="M47 132 C52 115, 108 115, 113 132 L102 138 L58 138 Z" fill="url(#jokerSuitGrad)" stroke="#c084fc" stroke-width="1.3" />
+            <!-- Revers du costume -->
+            <polygon points="62,117 80,134 70,138 56,123" fill="#4c1d95" />
+            <polygon points="98,117 80,134 90,138 104,123" fill="#4c1d95" />
+            <!-- Chemise orange/jaune et nœud papillon vert -->
+            <polygon points="71,117 89,117 80,132" fill="#facc15" />
+            <polygon points="73,119 80,122 73,125" fill="#22c55e" />
+            <polygon points="87,119 80,122 87,125" fill="#22c55e" />
+            <circle cx="80" cy="122" r="2" fill="#15803d" />
+
+            <!-- Chevelure vert vif ébouriffée du Joker -->
+            <path
+              d="M52 75 C44 63, 47 47, 58 43 C62 34, 73 32, 79 39 C86 31, 98 34, 101 44 C111 48, 114 63, 107 75 C103 63, 96 57, 80 57 C64 57, 56 63, 52 75 Z"
+              fill="url(#jokerHairGrad)"
+              stroke="#86efac"
+              stroke-width="1.3"
+            />
+            <!-- Mèches rebelles sur le front -->
+            <path d="M65 55 Q62 63 66 66" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M93 55 Q97 62 93 66" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" />
+
+            <!-- Visage pâle emblématique du Joker -->
+            <path
+              d="M57 65 C57 54, 103 54, 103 65 L100 88 C97 104, 87 113, 80 113 C73 113, 63 104, 60 88 Z"
+              fill="#f1f5f9"
+              stroke="#cbd5e1"
+              stroke-width="1.3"
+            />
+
+            <!-- Sourcils expressifs et diaboliques -->
+            <path d="M62 71 L75 76" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M98 71 L85 76" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" />
+
+            <!-- Regard perçant cerné sombre -->
+            <ellipse cx="69" cy="78" rx="4.2" ry="2.7" fill="#1e1b4b" />
+            <ellipse cx="91" cy="78" rx="4.2" ry="2.7" fill="#1e1b4b" />
+            <circle cx="69" cy="78" r="1.6" fill="#4ade80" />
+            <circle cx="91" cy="78" r="1.6" fill="#4ade80" />
+
+            <!-- Nez pointu -->
+            <polyline points="80,78 77.5,87 81.5,88" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Large sourire rouge sang -->
+            <path
+              d="M62 91 C67 104, 93 104, 98 91 C91 96, 69 96, 62 91 Z"
+              fill="#dc2626"
+              stroke="#991b1b"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <!-- Commissures étirées du sourire -->
+            <path d="M59 89 Q62 92 64 93" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" />
+            <path d="M101 89 Q98 92 96 93" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" />
+            <!-- Dents blanches dans le rictus -->
+            <path d="M67 94 Q80 98 93 94" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <p class="font-subtitle text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-batsignal-400 mb-1">
+          Table de Gotham — Contre le Joker
+        </p>
+
+        <h1 class="font-display text-4xl sm:text-5xl tracking-wider text-white leading-none">
+          TROUVE LE <span class="text-batsignal-400 drop-shadow-[0_0_14px_rgba(250,204,21,0.45)]">VILAIN</span>
+        </h1>
+
+        <!-- Briefing narratif -->
+        <div class="mt-5 rounded-2xl bg-gotham-950/90 border border-slate-800 p-4 text-left">
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Salut, vous faites partie des <strong class="text-batsignal-300 font-semibold">Défenseurs de Gotham</strong>.
+            Le <strong class="text-jokerPurple-400 font-semibold">Joker</strong> a infiltré vos rangs pour semer le chaos dans la ville.
+            Vous devez aider <strong class="text-white font-semibold">Batman</strong> à le démasquer afin de l'arrêter avant qu'il ne mette son plan à exécution.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section des 3 cartes d'objectifs numérotées (01, 02, 03) -->
+      <section aria-labelledby="objectifs-title" class="flex flex-col gap-3">
+        <div class="flex items-center gap-2 px-1">
+          <span class="h-2 w-2 rounded-full bg-batsignal-400"></span>
+          <h2 id="objectifs-title" class="font-subtitle text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-batsignal-400">
+            Protocole du Chevalier Noir • Vos 3 Objectifs
+          </h2>
+        </div>
+
+        <!-- Carte 01 -->
+        <article class="rounded-2xl bg-gotham-900/90 border border-slate-800 hover:border-jokerPurple-500/50 transition-colors p-4 flex items-start gap-3.5 shadow-lg">
+          <div class="shrink-0 w-12 h-12 rounded-xl bg-jokerPurple-500/15 border border-jokerPurple-400/40 flex flex-col items-center justify-center text-jokerPurple-400">
+            <span class="font-display text-base leading-none text-batsignal-400 mb-0.5">01</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-subtitle text-base sm:text-lg font-bold text-white tracking-wide">
+              Guettez chaque sourire suspect
+            </h3>
+            <p class="mt-1 text-sm text-slate-300 leading-relaxed">
+              Observez les réactions, les blagues déplacées et le moindre comportement étrange autour de la table.
+            </p>
+          </div>
+        </article>
+
+        <!-- Carte 02 -->
+        <article class="rounded-2xl bg-gotham-900/90 border border-slate-800 hover:border-batsignal-400/50 transition-colors p-4 flex items-start gap-3.5 shadow-lg">
+          <div class="shrink-0 w-12 h-12 rounded-xl bg-batsignal-400/15 border border-batsignal-400/40 flex flex-col items-center justify-center text-batsignal-400">
+            <span class="font-display text-base leading-none text-toxicGreen-400 mb-0.5">02</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-subtitle text-base sm:text-lg font-bold text-white tracking-wide">
+              Serrez-vous les coudes
+            </h3>
+            <p class="mt-1 text-sm text-slate-300 leading-relaxed">
+              Échangez vos soupçons discrètement et unissez vos forces pour aider le Chevalier Noir.
+            </p>
+          </div>
+        </article>
+
+        <!-- Carte 03 -->
+        <article class="rounded-2xl bg-gotham-900/90 border border-slate-800 hover:border-toxicGreen-500/50 transition-colors p-4 flex items-start gap-3.5 shadow-lg">
+          <div class="shrink-0 w-12 h-12 rounded-xl bg-toxicGreen-500/15 border border-toxicGreen-400/40 flex flex-col items-center justify-center text-toxicGreen-400">
+            <span class="font-display text-base leading-none text-batsignal-400 mb-0.5">03</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.249-8.25-3.286zm0 13.036h.008v.008H12v-.008z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-subtitle text-base sm:text-lg font-bold text-white tracking-wide">
+              Démasquez le Joker
+            </h3>
+            <p class="mt-1 text-sm text-slate-300 leading-relaxed">
+              Identifiez le clown du crime parmi vous afin de le neutraliser avant la fin du temps imparti.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Encart d'alerte rouge bien visible -->
+      <aside role="alert" class="rounded-2xl bg-gradient-to-br from-red-950/90 via-[#2b090e] to-gotham-950 border-2 border-[#ef4444] p-4 sm:p-5 shadow-[0_0_30px_rgba(239,68,68,0.28)]">
+        <div class="flex items-center gap-2.5 text-[#ef4444] mb-2">
+          <svg class="w-5 h-5 shrink-0 animate-pulse" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+          <span class="font-subtitle text-xs sm:text-sm font-extrabold tracking-wider uppercase text-red-300">
+            ATTENTION — RÈGLE D'OR INTER-TABLES
+          </span>
+        </div>
+        <p class="text-sm sm:text-base text-red-50 leading-relaxed font-medium">
+          <strong class="text-white underline decoration-[#ef4444] decoration-2 underline-offset-4">Ne collaborez pas avec les autres tables !</strong>
+          S'ils ne parviennent pas à démasquer leur vilain, vous gagnerez un <strong class="text-batsignal-300">avantage décisif</strong> pour la suite du jeu.
+        </p>
+      </aside>
+
+      <!-- Bouton interactif en bas de page -->
+      <div class="pt-1 pb-4 flex flex-col items-center gap-3">
+        <button
+          id="protectGothamBtn"
+          type="button"
+          class="w-full py-4 px-5 rounded-2xl font-subtitle text-sm sm:text-base font-bold tracking-wider uppercase text-gotham-950 bg-gradient-to-r from-batsignal-300 via-batsignal-400 to-amber-300 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_25px_rgba(250,204,21,0.42)] cursor-pointer"
+        >
+          Prêt à protéger Gotham
+        </button>
+
+        <!-- Retour visuel au clic -->
+        <div
+          id="gothamStatusBox"
+          role="status"
+          aria-live="polite"
+          class="hidden w-full rounded-2xl bg-batsignal-400/15 border border-batsignal-400/60 px-4 py-3.5 text-center text-sm font-semibold text-batsignal-300 shadow-[0_0_25px_rgba(250,204,21,0.28)] transition-all"
+        >
+          🦇 Signal envoyé à Batman — Vigilance activée !
+        </div>
+      </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="text-center text-[11px] text-slate-500 pb-2 font-subtitle tracking-wider uppercase">
+      GOTHAM CITY • LE CHEVALIER NOIR VEILLE SUR VOTRE TABLE
+    </footer>
+  </div>
+
+  <!-- Script minimaliste pour l'interaction du bouton -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const protectBtn = document.getElementById('protectGothamBtn');
+      const statusBox = document.getElementById('gothamStatusBox');
+
+      if (protectBtn && statusBox) {
+        protectBtn.addEventListener('click', () => {
+          try {
+            statusBox.classList.remove('hidden');
+            statusBox.classList.add('ring-2', 'ring-batsignal-400/60');
+
+            protectBtn.textContent = 'Signal envoyé à Batman — Vigilance activée !';
+            protectBtn.classList.remove(
+              'bg-gradient-to-r',
+              'from-batsignal-300',
+              'via-batsignal-400',
+              'to-amber-300',
+              'text-gotham-950',
+              'shadow-[0_0_25px_rgba(250,204,21,0.42)]'
+            );
+            protectBtn.classList.add(
+              'bg-gotham-800',
+              'text-batsignal-400',
+              'border',
+              'border-batsignal-400/70',
+              'shadow-[0_0_25px_rgba(168,85,247,0.3)]'
+            );
+          } catch (error) {
+            console.error('Erreur lors de l’activation du Bat-Signal :', error);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
